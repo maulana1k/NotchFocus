@@ -10,6 +10,13 @@ enum TimeFormat {
             : String(format: "%02d:%02d", minutes, seconds)
     }
 
+    /// The clock in two parts, for the panel's big timer: from one hour the seconds are set
+    /// smaller, so the time keeps its size beside the buttons.
+    static func clockParts(_ interval: TimeInterval) -> (main: String, small: String) {
+        let text = clock(interval)
+        return interval >= 3600 ? (String(text.dropLast(3)), String(text.suffix(3))) : (text, "")
+    }
+
     /// `3h 12m`, or `42m` under an hour.
     static func duration(_ interval: TimeInterval) -> String {
         let minutes = max(0, Int(interval) / 60)

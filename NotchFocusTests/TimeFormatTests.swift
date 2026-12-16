@@ -8,6 +8,9 @@ struct TimeFormatTests {
         #expect(TimeFormat.clock(3599) == "59:59")
         #expect(TimeFormat.clock(3600) == "1:00:00")
         #expect(TimeFormat.clock(117 * 60 + 51) == "1:57:51")
+        #expect(TimeFormat.clockParts(3599) == ("59:59", ""))
+        #expect(TimeFormat.clockParts(3600) == ("1:00", ":00"))
+        #expect(TimeFormat.clockParts(36_000 + 7071) == ("11:57", ":51"))
     }
 
     @Test func spokenTimeSaysHours() {

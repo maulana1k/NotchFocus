@@ -17,11 +17,12 @@ struct FocusBar: View {
                             .font(.system(size: 30, weight: .medium))
                             .foregroundStyle(engine.phase == .idle ? Color.secondary : engine.phase.accent)
                             .frame(width: 36)
-                        Text(TimeFormat.clock(elapsed))
+                        let time = TimeFormat.clockParts(elapsed)
+                        Text("\(time.main)\(Text(time.small).font(.system(size: 24, weight: .medium)))")
                             .font(.system(size: 46, weight: .medium))
                             .monospacedDigit()
                             .lineLimit(1)
-                            .minimumScaleFactor(0.7)  // hours make the time longer
+                            .minimumScaleFactor(0.7)  // ten hours and more
                     }
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(engine.phase.label), \(TimeFormat.spoken(elapsed))")
