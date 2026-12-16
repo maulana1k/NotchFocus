@@ -1,0 +1,59 @@
+name: NotchFocus
+options:
+  bundleIdPrefix: com.notchfocus
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+packages:
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    from: 1.10.0
+targets:
+  NotchFocus:
+    type: application
+    platform: macOS
+    sources: [NotchFocus]
+    info:
+      path: NotchFocus/Info.plist
+      properties:
+        CFBundleName: NotchFocus
+        CFBundleDisplayName: NotchFocus
+        LSUIElement: true
+        LSMinimumSystemVersion: "26.0"
+        NSHumanReadableCopyright: ""
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.notchfocus.app
+        PRODUCT_NAME: NotchFocus
+        ENABLE_HARDENED_RUNTIME: NO
+    dependencies:
+      - package: KeyboardShortcuts
+  NotchFocusTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [NotchFocusTests]
+    dependencies:
+      - target: NotchFocus
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.notchfocus.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/NotchFocus.app/Contents/MacOS/NotchFocus
+        BUNDLE_LOADER: $(TEST_HOST)
+schemes:
+  NotchFocus:
+    build:
+      targets:
+        NotchFocus: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets: [NotchFocusTests]
