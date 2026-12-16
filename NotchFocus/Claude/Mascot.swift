@@ -1,8 +1,8 @@
 import AppKit
 import SwiftUI
 
-/// The Claude Code mascot in white. Its artwork belongs to Anthropic, so it is not in the
-/// repository (see the README); a build without `Resources/clawd.svg` shows a sparkle.
+/// The Claude Code mascot in white. The artwork (`Resources/clawd.svg`) belongs to Anthropic
+/// and is not covered by this project's license. Without the file a sparkle is drawn.
 /// With `animates` it walks, waves and jumps in hard steps, like a retro sprite.
 /// Core Animation flips the frames, so it costs almost no CPU.
 struct Mascot: NSViewRepresentable {

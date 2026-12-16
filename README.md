@@ -135,19 +135,6 @@ xcodebuild test -project NotchFocus.xcodeproj -scheme NotchFocus -destination 'p
 Debug builds accept `NOTCHFOCUS_DEMO=1` (sample data) and `NOTCHFOCUS_SNAPSHOT_DIR=<dir>` (writes an image of the panel and quits). The one dependency is [KeyboardShortcuts](https://github.com/sindresorhus/KeyboardShortcuts). Code layout is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 <details>
-<summary>Optional: the Claude Code mascot</summary>
-
-The mascot is Anthropic's artwork, so it is not part of this repository; the app shows a sparkle instead. If you have the Claude Code VS Code extension, you can copy the file from your own installation before building, for personal use:
-
-```bash
-mkdir -p NotchFocus/Resources && cp ~/.vscode/extensions/anthropic.claude-code-*/resources/clawd.svg NotchFocus/Resources/
-```
-
-If several versions of the extension are installed, name one folder instead of using `*`.
-
-</details>
-
-<details>
 <summary>Publishing a release (maintainers)</summary>
 
 ```bash
@@ -159,6 +146,6 @@ gh release create vX.Y.Z dist/NotchFocus.zip
 
 ## License
 
-[MIT](LICENSE). The license covers this code, not Anthropic's names or artwork.
+[MIT](LICENSE), for this project's code only. The Claude Code mascot (`NotchFocus/Resources/clawd.svg`) and the Claude names are the property of Anthropic. They are used here to show which app this works with, are **not** covered by the MIT license, and may not be reused under it.
 
 NotchFocus is an independent project. It is not made or endorsed by Anthropic.

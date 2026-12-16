@@ -6,9 +6,6 @@ xcuserdata/
 # Generated from project.yml by `xcodegen generate`
 NotchFocus.xcodeproj/
 
-# Anthropic's artwork: keep your own copy, do not publish it
-NotchFocus/Resources/clawd.svg
-
 # Local working notes
 docs/superpowers/
 dist/

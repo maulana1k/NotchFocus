@@ -1,11 +1,10 @@
 #!/bin/sh
-# Builds dist/NotchFocus.zip, the file to attach to a GitHub release. It never contains the
-# mascot artwork, even if you keep a copy in your working folder.
+# Builds dist/NotchFocus.zip, the file to attach to a GitHub release.
 set -eu
 cd "$(dirname "$0")/.."
 
 work=$(mktemp -d)
-rsync -a --exclude clawd.svg --exclude NotchFocus.xcodeproj --exclude dist ./ "$work/source/"
+rsync -a --exclude NotchFocus.xcodeproj --exclude dist ./ "$work/source/"
 (
     cd "$work/source"
     xcodegen generate --quiet
