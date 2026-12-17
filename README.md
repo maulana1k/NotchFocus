@@ -96,7 +96,7 @@ for s in done goal asking approval blocked; do notifyutil -p com.notchfocus.clau
 
 ## Privacy
 
-**Everything stays on your Mac. The app makes no network requests and needs no system permissions.**
+**Everything stays on your Mac. The app makes no network requests and needs no required system permissions. One optional permission: Accessibility, so the Claude count can step aside when an app's menus reach the notch. Without it the count always shows.**
 
 - It reads `~/.claude*/sessions/*.json` every second, and the end of a session's transcript when a turn finishes, to choose the alert.
 - It writes only to `~/Library/Application Support/NotchFocus/`. The keyboard shortcut is kept in the app's preferences.
